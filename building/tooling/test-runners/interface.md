@@ -95,7 +95,7 @@ The rationale for this is that only the first failure is shown to students and t
 
 > version: 2, 3
 
-This is an array of compiler warnings about the student's code, specified in the "Per-warning" section below.
+This is an array of warnings about the student's code that were produced while building or running the tests (for example compiler or interpreter warnings), specified in the "Per-warning" section below.
 The website can show them to the student with the test results, and later in the analysis phase.
 
 Include every warning about the student's code.
@@ -237,7 +237,7 @@ There are various ways tracks could implement this:
 
 > version: 2, 3
 
-This is the text of the warning, as reported by the compiler.
+This is the text of the warning, as reported by the tool that produced it.
 For example: `variable "x" is unused`.
 
 #### File
