@@ -89,6 +89,21 @@ For languages that execute tests in a random order, this may mean re-ordering th
 
 The rationale for this is that only the first failure is shown to students and therefore it is important that the correct failure is shown. Because tests are generally ordered in the tests file in a TDD way, and because for Practice Exercises the students see the tests file in the editor, aligning the results with the tests file is critical.
 
+#### Warnings
+
+> key: `warnings`, type: `array`, presence: optional
+
+> version: 2, 3
+
+This is an array of compiler warnings about the student's code, specified in the "Per-warning" section below.
+The website can show them to the student with the test results, and later in the analysis phase.
+
+Include every warning about the student's code.
+There is no limit on the number of warnings, as the website decides how many to show.
+Leave out warnings that come from the test file or from the test runner itself.
+
+If there are no warnings, either use an empty array or omit the key entirely.
+
 ### Per-test
 
 #### Name
@@ -214,6 +229,42 @@ There are various ways tracks could implement this:
 - Add metadata to the tests within the test file (e.g. using attributes/annotations/comments) and have the test runner read this metadata when running the tests.
 - Store the test name/task ID mapping in a separate file (like the exercise's `.meta/config.json` file) and merge this information into the generated `results.json` file.
 
+### Per-warning
+
+#### Message
+
+> key: `message`, type: `string`, presence: required
+
+> version: 2, 3
+
+This is the text of the warning, as reported by the compiler.
+For example: `variable "x" is unused`.
+
+#### File
+
+> key: `file`, type: `string`, presence: optional
+
+> version: 2, 3
+
+The path of the file that the warning is about, relative to the solution directory (for example `lib/two_fer.ex`).
+Never use an absolute path, as that would include unhelpful details of the container.
+
+#### Line
+
+> key: `line`, type: `number`, presence: optional
+
+> version: 2, 3
+
+The line number in `file` that the warning is about.
+
+#### Column
+
+> key: `column`, type: `number`, presence: optional
+
+> version: 2, 3
+
+The column number in `line` that the warning is about.
+
 ### Examples
 
 These are example of what a valid `results.json` file can look like for the different versions:
@@ -243,6 +294,14 @@ These are example of what a valid `results.json` file can look like for the diff
       "output": "Debugging information output by the user",
       "test_code": "assert_equal 42, answerToTheUltimateQuestion()"
     }
+  ],
+  "warnings": [
+    {
+      "message": "variable \"x\" is unused",
+      "file": "lib/two_fer.ex",
+      "line": 3,
+      "column": 5
+    }
   ]
 }
 ```
@@ -262,6 +321,14 @@ These are example of what a valid `results.json` file can look like for the diff
       "output": "Debugging information output by the user",
       "test_code": "assert_equal 42, answerToTheUltimateQuestion()",
       "task_id": 1
+    }
+  ],
+  "warnings": [
+    {
+      "message": "variable \"x\" is unused",
+      "file": "lib/two_fer.ex",
+      "line": 3,
+      "column": 5
     }
   ]
 }
