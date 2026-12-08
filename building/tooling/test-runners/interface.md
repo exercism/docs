@@ -95,7 +95,7 @@ The rationale for this is that only the first failure is shown to students and t
 
 > version: 2, 3
 
-This is an array of warnings about the student's code that were produced while building or running the tests (for example compiler or interpreter warnings), specified in the "Per-warning" section below.
+This is an array of warnings about the student's code that were produced while building or running the tests (for example compiler or interpreter warnings), specified in the "Per-warning and per-lint" section below.
 The website can show them to the student with the test results, and later in the analysis phase.
 
 Include every warning about the student's code.
@@ -103,6 +103,21 @@ There is no limit on the number of warnings, as the website decides how many to 
 Leave out warnings that come from the test file or from the test runner itself.
 
 If there are no warnings, either use an empty array or omit the key entirely.
+
+#### Lints
+
+> key: `lints`, type: `array`, presence: optional
+
+> version: 2, 3
+
+This is an array of a linter's findings about the student's code, specified in the "Per-warning and per-lint" section below.
+Keep compiler and interpreter warnings in `warnings`, and use `lints` for the findings of a linter or other style checker.
+The website can show lints in the same places as warnings.
+
+Each track decides how its test runner produces lints, for example by running a linter alongside the tests.
+The same rules apply as for warnings: include every lint about the student's code, and leave out lints about the test file or the test runner.
+
+If there are no lints, either use an empty array or omit the key entirely.
 
 ### Per-test
 
@@ -229,7 +244,13 @@ There are various ways tracks could implement this:
 - Add metadata to the tests within the test file (e.g. using attributes/annotations/comments) and have the test runner read this metadata when running the tests.
 - Store the test name/task ID mapping in a separate file (like the exercise's `.meta/config.json` file) and merge this information into the generated `results.json` file.
 
-### Per-warning
+### Per-warning and per-lint
+
+Each item in `warnings` and `lints` has the fields below.
+Lines and columns count from 1, so the first character of a file is at line 1, column 1.
+Each item can point at a range of the student's code, and the end position is the position just after the last character of that range.
+For example, a warning about `x` at the start of line 3 has `start_line` 3, `start_column` 1, `end_line` 3 and `end_column` 2.
+If an item has an end position, it must also have a start position.
 
 #### Message
 
@@ -237,8 +258,9 @@ There are various ways tracks could implement this:
 
 > version: 2, 3
 
-This is the text of the warning, as reported by the tool that produced it.
+This is the text of the warning or lint, as reported by the tool that produced it.
 For example: `variable "x" is unused`.
+It is plain text, so don't use markdown.
 
 #### File
 
@@ -246,24 +268,56 @@ For example: `variable "x" is unused`.
 
 > version: 2, 3
 
-The path of the file that the warning is about, relative to the solution directory (for example `lib/two_fer.ex`).
+The path of the file with the code in question, relative to the solution directory (for example `lib/two_fer.ex`).
 Never use an absolute path, as that would include unhelpful details of the container.
 
-#### Line
+#### Start line
 
-> key: `line`, type: `number`, presence: optional
-
-> version: 2, 3
-
-The line number in `file` that the warning is about.
-
-#### Column
-
-> key: `column`, type: `number`, presence: optional
+> key: `start_line`, type: `number`, presence: optional
 
 > version: 2, 3
 
-The column number in `line` that the warning is about.
+The line in `file` where the range starts.
+
+#### Start column
+
+> key: `start_column`, type: `number`, presence: optional
+
+> version: 2, 3
+
+The column in `start_line` where the range starts.
+
+#### End line
+
+> key: `end_line`, type: `number`, presence: optional
+
+> version: 2, 3
+
+The line in `file` where the range ends.
+
+#### End column
+
+> key: `end_column`, type: `number`, presence: optional
+
+> version: 2, 3
+
+The column in `end_line` just after the last character of the range.
+
+#### Rule
+
+> key: `rule`, type: `string`, presence: optional, `lints` only
+
+> version: 2, 3
+
+The ID of the linter's check that produced the lint, for example `C0104` or `SC2086`.
+
+#### URL
+
+> key: `url`, type: `string`, presence: optional, `lints` only
+
+> version: 2, 3
+
+A link to the documentation of the rule, for example `https://www.shellcheck.net/wiki/SC2086`.
 
 ### Examples
 
@@ -299,8 +353,22 @@ These are example of what a valid `results.json` file can look like for the diff
     {
       "message": "variable \"x\" is unused",
       "file": "lib/two_fer.ex",
-      "line": 3,
-      "column": 5
+      "start_line": 3,
+      "start_column": 5,
+      "end_line": 3,
+      "end_column": 6
+    }
+  ],
+  "lints": [
+    {
+      "message": "Modules should have a @moduledoc tag.",
+      "file": "lib/two_fer.ex",
+      "start_line": 1,
+      "start_column": 11,
+      "end_line": 1,
+      "end_column": 17,
+      "rule": "Credo.Check.Readability.ModuleDoc",
+      "url": "https://hexdocs.pm/credo/Credo.Check.Readability.ModuleDoc.html"
     }
   ]
 }
@@ -327,8 +395,22 @@ These are example of what a valid `results.json` file can look like for the diff
     {
       "message": "variable \"x\" is unused",
       "file": "lib/two_fer.ex",
-      "line": 3,
-      "column": 5
+      "start_line": 3,
+      "start_column": 5,
+      "end_line": 3,
+      "end_column": 6
+    }
+  ],
+  "lints": [
+    {
+      "message": "Modules should have a @moduledoc tag.",
+      "file": "lib/two_fer.ex",
+      "start_line": 1,
+      "start_column": 11,
+      "end_line": 1,
+      "end_column": 17,
+      "rule": "Credo.Check.Readability.ModuleDoc",
+      "url": "https://hexdocs.pm/credo/Credo.Check.Readability.ModuleDoc.html"
     }
   ]
 }
