@@ -10,7 +10,7 @@ These first ten lines _could_ include things like comments, which are usually no
 
 Snippet extraction happens within our [Rosetta][rosetta] project.
 
-We recommend reading the [snippets.md][snippets-doc] docs there.
+Please read the [snippets.md][snippets-doc] docs within Rosetta to learn how to improve snippets for a language.
 
 [snippet-extractor]: https://github.com/exercism/snippet-extractor/
 [rosetta]: https://github.com/exercism/rosetta
