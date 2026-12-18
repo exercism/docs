@@ -305,6 +305,10 @@ Each concept is an entry in the top-level `concepts` array. The following fields
   - `all`: An array of tags that must all be present on a submission (optional, unless `any` has no elements)
   - `any`: An array of tags of which at least one must be present on a submission (optional, unless `all` has no elements)
   - `not`: none of the tags must be present on a submission (optional)
+- `status` (optional): the concept's status, which is either `"wip"` or `"active"`; defaults to `"active"` if not specified.
+  A `"wip"` concept doesn't need its text translated.
+  On the website, it isn't announced in the track's updates, its page is visible only to maintainers, and it isn't included in the sitemap or the concept counts.
+  When the status stops being `"wip"`, the concept is announced and its translations are required.
 
 ### Example
 
