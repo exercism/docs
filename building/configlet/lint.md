@@ -200,7 +200,7 @@ The `config.json` file should have the following checks:
 - The `"concepts[].tags.not"` values must be non-blank tag⁷ strings with length <= 255
 - The `"concepts[].tags.not"` values must not have duplicates
 - The `"concepts[].status"` key is optional
-- The `"concepts[].status"` value must be the string `wip` or `active`
+- The `"concepts[].status"` value must be the string `wip`, `beta` or `active`
 - Each `"concepts"` value must have a `concept/<concepts.slug>/about.md` file. Linting rules for this file are specified below.
 - Each `"concepts"` value must have a `concept/<concepts.slug>/introduction.md` file. Linting rules for this file are specified below.
 - Each `"concepts"` value must have a `concept/<concepts.slug>/links.json` file. Linting rules for this file are specified below.
