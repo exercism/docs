@@ -28,23 +28,35 @@ The following fields are supported in `results.json` files:
 
 ### Top level
 
-#### Version
+#### Features
 
-> key: `version`, type: `number`, presence: required
+> key: `features`, type: `object`, presence: required
 
-> version: 1, 2, 3
+The features that this test runner supports.
+The features are grouped by area, and each group is a list of feature names.
+A test runner supports a fixed set of features, so it writes the same `features` value in every `results.json` file.
 
-The version of the spec that this file adheres to:
+At the moment there is one group, `tests`, which is required and can list these features:
 
-- `1`: For tracks which test runner cannot provide information on individual tests.
-- `2`: For tracks which test runner can output individual test information. Minimal required version for tracks with Concept Exercises.
-- `3`: For tracks which test runner can link individual tests to a task.
+- `results_per_test`: The test runner can output individual test information.
+  Required for tracks with Concept Exercises.
+- `task_ids`: The test runner can link individual tests to a task.
+  A test runner that lists `task_ids` also lists `results_per_test`.
+
+A test runner that cannot provide information on individual tests writes an empty list: `"features": { "tests": [] }`.
+
+The `features` key replaces the `version` key.
+The website still reads the `version` key from test runners that have yet to switch, and maps it to features as follows:
+
+| `version` | `features`                                      |
+| --------- | ----------------------------------------------- |
+| `1`       | `{ "tests": [] }`                               |
+| `2`       | `{ "tests": ["results_per_test"] }`             |
+| `3`       | `{ "tests": ["results_per_test", "task_ids"] }` |
 
 #### Status
 
 > key: `status`, type: `string`, presence: required
-
-> version: 1, 2, 3
 
 The following overall statuses are valid:
 
@@ -58,9 +70,7 @@ For interpreted languages this is a runtime error, such as a syntax error that s
 
 #### Message
 
-> key: `message`, type: `string`, presence: required if `status` = `error`, or when `status` = `fail` and `version` = `1`
-
-> version: 1, 2, 3
+> key: `message`, type: `string`, presence: required if `status` = `error`, or when `status` = `fail` and `features.tests` is empty
 
 Where the status is `error` (no test was executed correctly), the top level `message` key should be provided. It should provide the occurring error to the user. As it is the only piece of information a user will receive on how to debug their issue, it must be as clear as possible:
 
@@ -80,7 +90,7 @@ When the status is not `error`, either set the value to `null` or omit the key e
 
 > key: `tests`, type: `array`, presence: required if `status` = `fail` or `status` = `pass`
 
-> version: 2, 3
+> feature: `results_per_test`
 
 This is an array of the test results, specified in the "Per-test" section below.
 
@@ -95,7 +105,7 @@ The rationale for this is that only the first failure is shown to students and t
 
 > key: `name`, type: `string`, presence: required
 
-> version: 2, 3
+> feature: `results_per_test`
 
 This is the name of the test in a human-readable format.
 
@@ -103,7 +113,7 @@ This is the name of the test in a human-readable format.
 
 > key: `test_code`, type: `string`, presence: required if exercise is Concept Exercise
 
-> version: 2, 3
+> feature: `results_per_test`
 
 This **MUST** be present for Concept Exercises and **SHOULD** be present for Practice Exercises.
 The difference in this requirement comes from that fact that students are not shown the tests in Concept Exercises, so solving the exercise may be impossible without the `test_code` being shown, whereas the tests are shown for Practice Exercises.
@@ -136,7 +146,7 @@ assert_equal 'Newspaper, Rice', cart.items_list"
 
 > key: `status`, type: `string`, presence: required
 
-> version: 2, 3
+> feature: `results_per_test`
 
 The following per-test statuses are valid:
 
@@ -148,7 +158,7 @@ The following per-test statuses are valid:
 
 > key: `message`, type: `string`, presence: required if `status` is `fail` or `error`
 
-> version: 2, 3
+> feature: `results_per_test`
 
 The per-test `message` key is used to return the results of a test with a `status` of `fail` or `error`. It should be as human-readable as possible. Whatever is written here will be displayed to the student when their test does not pass. If there is no test failure message or error message, either set the value to `null` or omit the key entirely. It is also permissible to output test suite output here. The `message` value is not limited in length.
 
@@ -156,7 +166,7 @@ The per-test `message` key is used to return the results of a test with a `statu
 
 > key: `output`, type: `string`, presence: optional
 
-> version: 2, 3
+> feature: `results_per_test`
 
 The per-test `output` key should be used to store and output anything that a user deliberately outputs for a test.
 
@@ -169,7 +179,7 @@ The per-test `output` key should be used to store and output anything that a use
 
 > key: `task_id`, type: `number`, presence: optional
 
-> version: 3
+> feature: `task_ids`
 
 Link a test to a specific task via the task's ID, which is the number used at the start of the task heading. Only link a test to a task if it can be linked to precisely _one_ task.
 
@@ -216,23 +226,23 @@ There are various ways tracks could implement this:
 
 ### Examples
 
-These are example of what a valid `results.json` file can look like for the different versions:
+These are example of what a valid `results.json` file can look like for the different sets of features:
 
-#### v1 example
+#### Example with no test features
 
 ```json
 {
-  "version": 1,
+  "features": { "tests": [] },
   "status": "fail",
   "message": "Failed: test_answer\nExpected: 42, actual: 3"
 }
 ```
 
-#### v2 example
+#### Example with `results_per_test`
 
 ```json
 {
-  "version": 2,
+  "features": { "tests": ["results_per_test"] },
   "status": "fail",
   "message": null,
   "tests": [
@@ -247,11 +257,11 @@ These are example of what a valid `results.json` file can look like for the diff
 }
 ```
 
-#### v3 example
+#### Example with `results_per_test` and `task_ids`
 
 ```json
 {
-  "version": 3,
+  "features": { "tests": ["results_per_test", "task_ids"] },
   "status": "fail",
   "message": null,
   "tests": [
