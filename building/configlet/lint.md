@@ -229,12 +229,12 @@ The `config.json` file should have the following checks:
 - The `"source_url"` value must be a URL
 - The `"authors"` key is required
 - The `"authors"` value must be a non-empty array
-- The `"authors"` values must be non-blank strings¹
+- The `"authors"` values must be non-blank strings¹ that are valid GitHub usernames
 - The `"authors"` values must not have duplicates
 - The `"authors"` values are treated case-insensitively
 - The `"contributors"` key is optional
 - The `"contributors"` value must be an array
-- The `"contributors"` values must be non-blank strings¹
+- The `"contributors"` values must be non-blank strings¹ that are valid GitHub usernames
 - The `"contributors"` values must not have duplicates
 - The `"contributors"` values are treated case-insensitively
 - Users can only be listed in either the `"authors"` or `"contributors"` array (no overlap)
@@ -306,12 +306,12 @@ The `config.json` file should have the following checks:
 - The `"source_url"` value must be a URL
 - The `"authors"` key is optional
 - The `"authors"` value must be an array
-- The `"authors"` values must be non-blank strings¹
+- The `"authors"` values must be non-blank strings¹ that are valid GitHub usernames
 - The `"authors"` values must not have duplicates
 - The `"authors"` values are treated case-insensitively
 - The `"contributors"` key is optional
 - The `"contributors"` value must be an array
-- The `"contributors"` values must be non-blank strings¹
+- The `"contributors"` values must be non-blank strings¹ that are valid GitHub usernames
 - The `"contributors"` values must not have duplicates
 - The `"contributors"` values are treated case-insensitively
 - Users can only be listed in either the `"authors"` or `"contributors"` array (no overlap)
@@ -353,13 +353,13 @@ The `config.json` file should have the following checks:
 - The JSON root must be an object
 - The `"introduction.authors"` key is optional
 - The `"introduction.authors"` value must be an array
-- The `"introduction.authors"` values must be non-blank strings¹
+- The `"introduction.authors"` values must be non-blank strings¹ that are valid GitHub usernames
 - The `"introduction.authors"` values must not have duplicates
 - The `"introduction.authors"` values are treated case-insensitively
 - If the `"introduction.authors"` array is non-empty, there must be a non-empty `introduction.md` file
 - The `"introduction.contributors"` key is optional
 - The `"introduction.contributors"` value must be an array
-- The `"introduction.contributors"` values must be non-blank strings¹
+- The `"introduction.contributors"` values must be non-blank strings¹ that are valid GitHub usernames
 - The `"introduction.contributors"` values must not have duplicates
 - The `"introduction.contributors"` values are treated case-insensitively
 - If the `"introduction.contributors"` array is non-empty, there must be a non-empty `introduction.md` file
@@ -379,12 +379,12 @@ The `config.json` file should have the following checks:
 - The `"approaches[].blurb"` value must be a non-blank string¹ with length <= 350
 - The `"approaches[].authors"` key is required
 - The `"approaches[].authors"` value must be a non-empty array
-- The `"approaches[].authors"` values must be non-blank strings¹
+- The `"approaches[].authors"` values must be non-blank strings¹ that are valid GitHub usernames
 - The `"approaches[].authors"` values must not have duplicates
 - The `"approaches[].authors"` values are treated case-insensitively
 - The `"approaches[].contributors"` key is optional
 - The `"approaches[].contributors"` value must be an array
-- The `"approaches[].contributors"` values must be non-blank strings¹
+- The `"approaches[].contributors"` values must be non-blank strings¹ that are valid GitHub usernames
 - The `"approaches[].contributors"` values must not have duplicates
 - The `"approaches[].contributors"` values are treated case-insensitively
 - Users can only be listed in either the `"approaches[].authors"` or `"approaches[].contributors"` array (no overlap)
@@ -434,12 +434,12 @@ The `config.json` file should have the following checks:
 - The `"articles[].blurb"` value must be a non-blank string¹ with length <= 350
 - The `"articles[].authors"` key is required
 - The `"articles[].authors"` value must be a non-empty array
-- The `"articles[].authors"` values must be non-blank strings¹
+- The `"articles[].authors"` values must be non-blank strings¹ that are valid GitHub usernames
 - The `"articles[].authors"` values must not have duplicates
 - The `"articles[].authors"` values are treated case-insensitively
 - The `"articles[].contributors"` key is optional
 - The `"articles[].contributors"` value must be an array
-- The `"articles[].contributors"` values must be non-blank strings¹
+- The `"articles[].contributors"` values must be non-blank strings¹ that are valid GitHub usernames
 - The `"articles[].contributors"` values must not have duplicates
 - The `"articles[].contributors"` values are treated case-insensitively
 - Users can only be listed in either the `"articles[].authors"` or `"articles[].contributors"` array (no overlap)
@@ -503,12 +503,12 @@ The `config.json` file should have the following checks:
 - The `"blurb"` value must be a non-blank string¹ with length <= 350
 - The `"authors"` key is required
 - The `"authors"` value must be an array
-- The `"authors"` values must be non-blank strings¹
+- The `"authors"` values must be non-blank strings¹ that are valid GitHub usernames
 - The `"authors"` values must not have duplicates
 - The `"authors"` values are treated case-insensitively
 - The `"contributors"` key is optional
 - The `"contributors"` value must be an array
-- The `"contributors"` values must be non-blank strings¹
+- The `"contributors"` values must be non-blank strings¹ that are valid GitHub usernames
 - The `"contributors"` values must not have duplicates
 - The `"contributors"` values are treated case-insensitively
 - Users can only be listed in either the `"authors"` or `"contributors"` array (no overlap)
