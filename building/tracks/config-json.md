@@ -26,6 +26,7 @@ The following top-level properties contain general track metadata:
   - `example`: example implementation file(s) pattern (optional)
   - `exemplar`: exemplar implementation file(s) pattern (optional)
   - `editor`: additional read-only editor file(s) patterns (optional)
+  - `invalidator`: pattern for file(s) that, when changed, cause a solution to become out-of-date (optional)
 - `test_runner`: an object describing the track's test runner (if any): (required if `status.test_runner` is `true`)
   - `average_run_time`: an integer `number` value for the number of seconds the test runner takes on average to run (e.g. `4`) (required if `status.test_runner` is `true`)
 - `approaches`: an object with metadata on the track's approaches: (required if the track has any approaches)
